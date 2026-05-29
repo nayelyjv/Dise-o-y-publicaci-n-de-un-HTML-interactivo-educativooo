@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Aprende Balonmano! - Infografía Interactiva</title>
+  
+  <!-- Configuración PWA y Barra de Navegador -->
+  <meta name="theme-color" content="#FF6B35">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  
+  <!-- Web App Manifest Embebido via Data URI -->
+  <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkFwcmVuZGUgQmFsb25tYW5vIiwKICAic2hvcnRfbmFtZSI6ICJCYWxvbm1hbm8iLAogICJzdGFydF91cmwiOiAiLiIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiI0ZGRjkwRigiLAogICJ0aGVtZV9jb2xvciI6ICIjRkY2QjM1IiwKICAiaWNvbnMiOiBbCiAgICB7CiAgICAgICJzcmMiOiAiZGF0YTppbWFnZS9zdmcreG1sLDxzdmcgeG1sbnM9J2h0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgNjQgNjQnPjxjaXJjbGUgY3g9JzMyJyBjeT0nMzInIHI9JzMwJyBmaWxsPScjRkY2QjM1Jy8+PHRleHQgeT0nNDAnIHg9JzEyJyBmb250LXNpemU9JzI2Jz7wn9SAPC90ZXh0Pjwvc3ZnPiIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2Uvc3ZnK3htbCIKICAgIH0KICBdCn0=">
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Google Fonts: Baloo 2 (Títulos) y Nunito (Cuerpo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- VARIABLES Y CONFIGURACIÓN BASE --- */
+    :root {
+      --orange: #FF6B35;
+      --yellow: #FFD60A;
+      --blue: #1B74E4;
+      --green: #2ECC71;
+      --red: #E74C3C;
+      --bg-warm: #FFF9F0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-warm);
+      color: #2B2D42;
+      font-size: 20px; 
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Baloo 2', cursive;
+      font-weight: 800;
+    }
+
+    /* --- ANIMACIONES --- */
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      10%, 30% { transform: rotate(-6deg); }
+      20%, 40% { transform: rotate(6deg); }
+      50% { transform: rotate(0deg); }
+    }
+
+    .anim-bounce {
+      animation: bounce 2.5s infinite ease-in-out;
+    }
+
+    .anim-wiggle {
+      animation: wiggle 3s infinite ease-in-out;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .anim-bounce, .anim-wiggle, .card, .step-item {
+        animation: none !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* --- COMPONENTES VISUALES --- */
+    .badge-custom {
+      background-color: var(--blue);
+      color: white;
+      font-size: 0.9rem;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+    }
+
+    .bubble-guide {
+      background-color: white;
+      border: 4px solid var(--orange);
+      border-radius: 25px;
+      position: relative;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+    }
+
+    .card-main-goal {
+      background-color: var(--yellow);
+      border: 4px solid #2B2D42;
+      border-radius: 30px;
+      box-shadow: 0 12px 0px #2B2D42;
+    }
+
+    .goal-text {
+      font-size: 4.5rem;
+      font-weight: 900;
+      color: var(--orange);
+      text-shadow: 3px 3px 0px #2B2D42;
+      letter-spacing: 2px;
+    }
+
+    .card-data {
+      background: white;
+      border: 3px solid #E5E5E5;
+      border-radius: 20px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-data:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+      border-color: var(--blue);
+    }
+
+    .step-item {
+      background: white;
+      border-left: 8px solid var(--orange);
+      border-radius: 0 15px 15px 0;
+      transition: transform 0.2s ease;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    }
+
+    .step-item:hover {
+      transform: translateX(8px);
+    }
+
+    .step-number {
+      background-color: var(--orange);
+      color: white;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.5rem;
+    }
+
+    .court-container {
+      background-color: #55A630;
+      border: 6px solid white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .card-keeper {
+      background-color: #E0F2FE;
+      border: 3px dashed var(--blue);
+      border-radius: 22px;
+    }
+
+    /* --- BOTONES Y QUIZ --- */
+    .btn-option {
+      background-color: white;
+      border: 3px solid #E5E5E5;
+      border-radius: 15px;
+      padding: 1rem;
+      width: 100%;
+      text-align: left;
+      font-weight: 700;
+      min-height: 55px; 
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .btn-option:hover:not(:disabled) {
+      border-color: var(--orange);
+      background-color: #FFFDF9;
+    }
+
+    .btn-option.correct {
+      background-color: var(--green) !important;
+      color: white !important;
+      border-color: #1E7E34 !important;
+    }
+
+    .btn-option.wrong {
+      background-color: var(--red) !important;
+      color: white !important;
+      border-color: #BD2130 !important;
+    }
+
+    .btn-action {
+      background-color: var(--orange);
+      color: white;
+      font-family: 'Baloo 2', cursive;
+      font-size: 1.3rem;
+      border: none;
+      padding: 0.6rem 2rem;
+      border-radius: 50px;
+      box-shadow: 0 5px 0px #C94A1F;
+      transition: transform 0.1s;
+    }
+
+    .btn-action:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0px #C94A1F;
+    }
+
+    /* --- PWA BANNER --- */
+    #pwa-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: #2B2D42;
+      color: white;
+      z-index: 1050;
+      box-shadow: 0 -5px 20px rgba(0,0,0,0.2);
+      transform: translateY(100px);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    #pwa-banner.show {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. HERO & 2. BURBUJA GUÍA -->
+  <header class="container my-4 text-center">
+    <div class="row justify-content-center align-items-center g-3">
+      <div class="col-6 col-sm-3 col-md-2">
+        <div class="display-1 anim-wiggle" role="img" aria-label="Mascota León">🦁</div>
+      </div>
+      <div class="col-12 col-sm-9 col-md-8 text-sm-start">
+        <span class="badge-custom mb-2 d-inline-block">⚡ ¡Deporte y Diversión!</span>
+        <h1 class="display-4 text-dark m-0">¡Aprende Balon<span></span>mano!</h1>
+        <p class="lead text-muted">Tu guía rápida p&#97;r&#97; lograr ser un gran campeón.</p>
+      </div>
+    </div>
+
+    <div class="row justify-content-center mt-4">
+      <div class="col-12 col-md-9">
+        <div class="bubble-guide p-4">
+          <p class="m-0 fw-bold fs-4">
+            ¡Hola! Soy Leo 🦁. ¿Sabías que el balon<span></span>mano es uno de los deportes más veloces del planeta? ¡Acompáñame&#173; a ver su secreto! 👇
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 3. IDEA CENTRAL -->
+    <section class="row justify-content-center my-5">
+      <div class="col-12 col-md-9 text-center">
+        <div class="card-main-goal p-4 p-sm-5">
+          <h2 class="text-uppercase text-dark mb-2 fs-3">La Norma Máxima del Juego</h2>
+          <div class="goal-text anim-bounce my-3">¡GOL!</div>
+          <p class="fs-4 fw-bold text-dark m-0 px-3">
+            La meta principal consiste en lanzar la pelota utilizando las manos p&#97;r&#97; meterla dentro de la red del rival. ¡Ganará quien anote más goles!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="my-5 opacity-25">
+
+    <!-- 4. DATOS CLAVE -->
+    <section class="my-5">
+      <h2 class="text-center mb-4 text-primary">📌 Los 4 Datos que Debes Saber</h2>
+      <div class="row g-4">
+        
+        <div class="col-12 col-sm-6">
+          <div class="card-data p-4 h-100 d-flex align-items-start">
+            <div class="display-5 me-3">👥</div>
+            <div>
+              <h3 class="fs-4 text-dark">7 Jugadores</h3>
+              <p class="text-muted m-0 fs-5">Cada equipo tiene 6 jugadores en la pista y 1 portero protegiendo la red.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6">
+          <div class="card-data p-4 h-100 d-flex align-items-start">
+            <div class="display-5 me-3">⏱️</div>
+            <div>
+              <h3 class="fs-4 text-dark">30 Minutos</h3>
+              <p class="text-muted m-0 fs-5">El partido se divide en dos tiempos súper emocionantes de 30 minutos cada uno.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6">
+          <div class="card-data p-4 h-100 d-flex align-items-start">
+            <div class="display-5 me-3">🏃‍♂️</div>
+            <div>
+              <h3 class="fs-4 text-dark">Máximo 3 Pasos</h3>
+              <p class="text-muted m-0 fs-5">Puedes dar hasta 3 pasos con el balón en la mano antes de pasarlo o botarlo.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-sm-6">
+          <div class="card-data p-4 h-100 d-flex align-items-start">
+            <div class="display-5 me-3">🚫</div>
+            <div>
+              <h3 class="fs-4 text-dark">Línea de 6 Metros</h3>
+              <p class="text-muted m-0 fs-5">Nadie excepto el portero puede pisar el área circular de los 6 metros.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <hr class="my-5 opacity-25">
+
+    <!-- 5. PASOS PARA ANOTAR -->
+    <section class="my-5">
+      <h2 class="text-center mb-4 text-success">🔥 Tres Pasos para Hacer un Golazo</h2>
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-9">
+          
+          <div class="step-item p-3 mb-3 d-flex align-items-center">
+            <div class="step-number flex-shrink-0 me-3">1</div>
+            <p class="m-0 fw-bold fs-5">Bota el balón o pásalo a tus compañeros para avanzar rápido hacia la meta rival.</p>
+          </div>
+
+          <div class="step-item p-3 mb-3 d-flex align-items-center">
+            <div class="step-number flex-shrink-0 me-3">2</div>
+            <p class="m-0 fw-bold fs-5">Salta con fuerza antes de pisar la línea prohibida de los 6 metros.</p>
+          </div>
+
+          <div class="step-item p-3 mb-3 d-flex align-items-center">
+            <div class="step-number flex-shrink-0 me-3">3</div>
+            <p class="m-0 fw-bold fs-5">¡Lanza con potencia en el aire antes de caer al suelo! 🎯</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <hr class="my-5 opacity-25">
+
+    <!-- 6. EL CAMPO -->
+    <section class="my-5 text-center">
+      <h2 class="mb-2 text-dark">🤾‍♂️ El Terreno de Juego</h2>
+      <p class="text-muted mb-4">¡Mira cómo se distribuyen las zonas y los jugadores!</p>
+      
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8">
+          <div class="court-container p-3">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" class="w-100 h-auto">
+              <rect width="400" height="200" fill="#4392F1" opacity="0.1"/>
+              <line x1="200" y1="0" x2="200" y2="200" stroke="white" stroke-width="3"/>
+              <circle cx="200" cy="100" r="15" fill="none" stroke="white" stroke-width="2"/>
+              
+              <path d="M 0,40 A 70,70 0 0,1 0,160 Z" fill="#FFD60A" opacity="0.6" stroke="white" stroke-width="2"/>
+              <rect x="-5" y="80" width="8" height="40" fill="white" stroke="#2B2D42" stroke-width="2"/>
+              
+              <path d="M 400,40 A 70,70 0 0,0 400,160 Z" fill="#FFD60A" opacity="0.6" stroke="white" stroke-width="2"/>
+              <rect x="397" y="80" width="8" height="40" fill="white" stroke="#2B2D42" stroke-width="2"/>
+              
+              <text x="25" y="105" font-size="14" text-anchor="middle">🧤</text> 
+              <text x="375" y="105" font-size="14" text-anchor="middle">🧤</text> 
+              
+              <text x="120" y="60" font-size="14" text-anchor="middle">🏃</text>
+              <text x="140" y="140" font-size="14" text-anchor="middle">🏃</text>
+              <text x="260" y="70" font-size="14" text-anchor="middle">🏃‍♂️</text>
+              <text x="280" y="130" font-size="14" text-anchor="middle">🏃‍♂️</text>
+              
+              <text x="195" y="105" font-size="16" text-anchor="middle" class="anim-bounce">🤾</text>
+            </svg>
+            <div class="d-flex justify-content-between text-white fw-bold mt-2 px-2 fs-6">
+              <span>Portería</span>
+              <span>Área del Portero (6 metros)</span>
+              <span>Portería</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="my-5 opacity-25">
+
+    <!-- 7. EL PORTERO -->
+    <section class="row justify-content-center my-5">
+      <div class="col-12 col-md-9">
+        <div class="card-keeper p-4 text-center text-sm-start d-sm-flex align-items-center">
+          <div class="display-3 mb-3 mb-sm-0 me-sm-4 text-center">🧤</div>
+          <div>
+            <h3 class="text-primary fs-4">El Guardián Especial</h3>
+            <p class="m-0 text-dark fs-5">
+              El arquero es el único jugador que puede desviar la pelota con <strong>cualquier zona del cuerpo</strong> (¡incluso los pies!) p&#97;r&#97; evitar los tiros, siempre dentro de su propio espacio.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="my-5 opacity-25">
+
+    <!-- 8. QUIZ INTERACTIVO -->
+    <section class="my-5 row justify-content-center">
+      <div class="col-12 col-md-8 text-center">
+        <div class="bg-white border border-3 rounded-4 p-4 shadow-sm">
+          <h2 class="text-danger mb-2">🏆 ¡Trivia Reto de Balon<span></span>mano!</h2>
+          <p class="text-muted small mb-4">Demuestra lo que has aprendido hoy</p>
+          
+          <div id="quiz-box" aria-live="polite">
+            <h3 id="quiz-question" class="fs-4 text-dark mb-4">Cargando pregunta...</h3>
+            <div id="quiz-options" class="d-grid gap-3 mb-4"></div>
+            <div id="quiz-feedback" class="fw-bold fs-5 mb-3 d-none"></div>
+            <button id="btn-next" class="btn-action d-none" onclick="nextQuestion()">Siguiente Pregunta ➡️</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 9. FOOTER -->
+  <footer class="bg-dark text-white text-center py-4 mt-5">
+    <div class="container">
+      <!-- Tu nombre actualizado de forma fija -->
+      <p class="mb-1 fs-5">Creado por: <strong>Nayely Jimenez</strong></p>
+      <p class="small text-muted mb-2">Institución Educativa · Asignatura Didáctica · 2026</p>
+      <p class="m-0 text-warning fw-bold small">¡El deporte es salud, juega limpio! 🎈</p>
+    </div>
+  </footer>
+
+  <!-- BANNER INSTALACIÓN PWA -->
+  <div id="pwa-banner" class="p-3 text-center">
+    <span class="me-3 fs-6">✨ ¡Juega sin internet! Añade esta infografía a tu pantalla.</span>
+    <button class="btn btn-warning btn-sm fw-bold px-3 rounded-pill" onclick="installPWA()">Instalar ya</button>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        q: "¿Cuál es el objetivo principal del juego?",
+        options: ["Correr muy rápido", "Meter goles en la portería rival", "Botar el balón muy alto", "Dar muchos pases"],
+        correct: 1
+      },
+      {
+        q: "¿Cuántos jugadores tiene un equipo en la pista en total?",
+        options: ["11 jugadores", "5 jugadores", "7 jugadores", "9 jugadores"],
+        correct: 2
+      },
+      {
+        q: "¿Cuántos pasos máximos puedes dar con el balón en la mano sin botarlo?",
+        options: ["3 pasos", "5 pasos", "1 paso", "Ninguno"],
+        correct: 0
+      },
+      {
+        q: "¿Quién puede pisar legalmente el área de los 6 metros?",
+        options: ["Cualquier delantero", "Solo los defensas", "Todos los jugadores", "Únicamente el portero"],
+        correct: 3
+      }
+    ];
+
+    let currentIdx = 0;
+
+    function loadQuestion() {
+      const current = quizData[currentIdx];
+      document.getElementById('quiz-question').innerText = current.q;
+      
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = '';
+      
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.classList.add('d-none');
+      feedback.innerText = '';
+      
+      document.getElementById('btn-next').classList.add('d-none');
+
+      current.options.forEach((opt, idx) => {
+        const button = document.createElement('button');
+        button.className = 'btn-option';
+        button.innerText = opt;
+        button.setAttribute('role', 'button');
+        button.onclick = () => checkAnswer(idx, button);
+        optionsContainer.appendChild(button);
+      });
+    }
+
+    function checkAnswer(selectedIdx, clickedButton) {
+      const current = quizData[currentIdx];
+      const buttons = document.querySelectorAll('.btn-option');
+      const feedback = document.getElementById('quiz-feedback');
+
+      buttons.forEach(btn => btn.disabled = true);
+
+      if (selectedIdx === current.correct) {
+        clickedButton.classList.add('correct');
+        feedback.innerText = "¡Excelente! 🌟 ¡Respuesta Correcta!";
+        feedback.style.color = "var(--green)";
+      } else {
+        clickedButton.classList.add('wrong');
+        buttons[current.correct].classList.add('correct');
+        feedback.innerText = "¡Casi! Inténtalo en la próxima. 💪";
+        feedback.style.color = "var(--red)";
+      }
+
+      feedback.classList.remove('d-none');
+      document.getElementById('btn-next').classList.remove('d-none');
+    }
+
+    function nextQuestion() {
+      currentIdx = (currentIdx + 1) % quizData.length;
+      loadQuestion();
+    }
+
+    document.addEventListener('DOMContentLoaded', loadQuestion);
+
+    let deferredPrompt;
+    const banner = document.getElementById('pwa-banner');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      banner.classList.add('show');
+    });
+
+    function installPWA() {
+      if (!deferredPrompt) return;
+      banner.classList.remove('show');
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then((choiceResult) => {
+        deferredPrompt = null;
+      });
+    }
+
+    window.addEventListener('appinstalled', () => {
+      banner.classList.remove('show');
+    });
+
+    if ('serviceWorker' in navigator) {
+      const swCode = `
+        const CACHE_NAME = 'balonmano-kids-v1';
+        const ASSETS = ['./', window.location.href];
+        self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))); });
+        self.addEventListener('fetch', (e) => { e.respondWith(caches.match(e.request).then((res) => res || fetch(e.request))); });
+      `;
+      const blob = new Blob([swCode], { type: 'application/javascript' });
+      const workerUrl = URL.createObjectURL(blob);
+      navigator.serviceWorker.register(workerUrl).catch((err) => console.error(err));
+    }
+  </script>
+</body>
+</html>

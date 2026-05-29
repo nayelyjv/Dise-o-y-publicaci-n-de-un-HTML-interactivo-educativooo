@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Balonmano Pro — Guía Interactiva</title>
+  
+  <!-- Meta de Personalización PWA -->
+  <meta name="theme-color" content="#0A192F">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  
+  <!-- Web App Manifest Embebido via Data URI -->
+  <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIkJhbG9ubWFubyBQcm8iLAogICJzaG9ydF9ubFtFIjogIkJhbG9ubWFub1BybyIsCiAgInN0YXJ0X3VybCI6ICIuIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjMEExOTJGIiwKICAidGhlbWVfY29sb3IiOiAiIzAwZjI2JSIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbCw8c3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9JnLzIwMDAvc3ZnJyB2aWV3Qm94PScwIDAgNjQgNjQnPjxyZWN0IHdpZHRoPSc2NCcgaGVpZ2h0PSc2NCcgcng9JzE2JyBmaWxsPScjMEExOTJGJy8+PGNpcmNsZSBjeD0nMzInIGN5PSczMicgcj0nMjAnIGZpbGw9J25vbmUnIHN0cm9rZT0nIzY0RkZEQScgc3Ryb2tlLXdpZHRoPSczJy8+PC9zdmc+IiwKICAgICAgInNpemVzIjogIjUxMng1MTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9zdmcreG1sIgogICAgfQogIF0KfQ==">
+
+  <!-- Fuentes de Google: Montserrat y Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- VARIABLES Y RESET --- */
+    :root {
+      --bg-main: #0A192F;
+      --bg-surface: rgba(17, 34, 64, 0.75);
+      --accent-neon: #64FFDA;
+      --text-white: #CCD6F6;
+      --text-muted: #8892B0;
+      --alert-coral: #FF6B6B;
+      --border-color: #233554;
+      --font-title: 'Montserrat', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-main);
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-main);
+      color: var(--text-white);
+      line-height: 1.6;
+      padding: 0 1.5rem;
+    }
+
+    /* --- ACCESIBILIDAD EN FOCO --- */
+    a:focus-visible, button:focus-visible {
+      outline: 3px dashed var(--accent-neon);
+      outline-offset: 4px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* --- LAYOUT GLOBAL --- */
+    .app-container {
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    /* --- REQUISITOS DE ENTRADA SUAVE (FADE-IN-UP) --- */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-section.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-section, .card-rule {
+        transition: none !important;
+        transform: none !important;
+        animation: none !important;
+        opacity: 1 !important;
+      }
+    }
+
+    /* --- 1. HERO SECTION --- */
+    .hero-section {
+      text-align: center;
+      padding: 4rem 1rem 3rem 1rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-title);
+      font-size: clamp(2.5rem, 8vw, 4.5rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-title span {
+      color: var(--accent-neon);
+    }
+
+    .hero-tagline {
+      font-size: clamp(1.1rem, 3vw, 1.4rem);
+      color: var(--text-white);
+      font-weight: 500;
+      margin-bottom: 2rem;
+    }
+
+    /* --- 2. DINÁMICA DE JUEGO --- */
+    .game-dynamic {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 3rem;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2col {
+        grid-template-columns: 1fr auto;
+      }
+    }
+
+    .section-title {
+      font-family: var(--font-title);
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #ffffff;
+      margin-bottom: 1rem;
+    }
+
+    .section-text {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .dynamic-icon {
+      font-size: 4rem;
+      text-align: center;
+      user-select: none;
+    }
+
+    /* --- 3. REGLAS FUNDAMENTALES --- */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .card-rule {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s;
+    }
+
+    .card-rule:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-neon);
+      box-shadow: 0 4px 20px rgba(100, 255, 218, 0.15);
+    }
+
+    .card-num {
+      font-family: var(--font-title);
+      font-size: 2.5rem;
+      font-weight: 900;
+      color: var(--accent-neon);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-title {
+      font-family: var(--font-title);
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* --- 4. ANATOMÍA DE LA CANCHA --- */
+    .court-container {
+      margin-bottom: 4rem;
+    }
+
+    .court-svg-wrapper {
+      background: #112240;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .court-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* --- 5. EL RETO TÁCTICO (QUIZ) --- */
+    .quiz-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 5rem;
+    }
+
+    .quiz-question {
+      font-family: var(--font-title);
+      font-size: 1.25rem;
+      color: #ffffff;
+      margin-bottom: 1.5rem;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-option {
+      background: #112240;
+      border: 1px solid var(--border-color);
+      color: var(--text-white);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 500;
+      text-align: left;
+      padding: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background 0.1s, border-color 0.1s;
+    }
+
+    .btn-option:hover:not(:disabled) {
+      border-color: var(--accent-neon);
+      background: #172a45;
+    }
+
+    .btn-option:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .btn-option.correct {
+      background: rgba(100, 255, 218, 0.15) !important;
+      border-color: var(--accent-neon) !important;
+      color: #ffffff !important;
+    }
+
+    .btn-option.wrong {
+      background: rgba(255, 107, 107, 0.15) !important;
+      border-color: var(--alert-coral) !important;
+      color: #ffffff !important;
+    }
+
+    .quiz-feedback {
+      padding: 1rem;
+      border-radius: 8px;
+      font-weight: 500;
+      margin-top: 1rem;
+    }
+
+    .feedback-success {
+      background: rgba(100, 255, 218, 0.1);
+      border-left: 4px solid var(--accent-neon);
+      color: var(--accent-neon);
+    }
+
+    .feedback-error {
+      background: rgba(255, 107, 107, 0.1);
+      border-left: 4px solid var(--alert-coral);
+      color: var(--alert-coral);
+    }
+
+    /* --- 6. BANNER PWA TOAST --- */
+    .pwa-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(150px);
+      background: #112240;
+      border: 1px solid var(--accent-neon);
+      border-radius: 50px;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      width: max-content;
+      max-width: 90vw;
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .pwa-toast.visible {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .pwa-text {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #ffffff;
+    }
+
+    .btn-install {
+      background: var(--accent-neon);
+      color: var(--bg-main);
+      border: none;
+      font-family: var(--font-title);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.5rem 1rem;
+      border-radius: 25px;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    .btn-install:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- 1. HERO SECTION -->
+    <header class="hero-section">
+      <h1 class="hero-title">Balonmano<span>Pro</span></h1>
+      <p class="hero-tagline">Domina la cancha en 5 minutos</p>
+    </header>
+
+    <main id="main-content">
+
+      <!-- 2. DINÁMICA DE JUEGO (EL OBJETIVO) -->
+      <section class="game-dynamic reveal-section" aria-labelledby="title-dinamica">
+        <div class="grid-2col">
+          <div>
+            <h2 id="title-dinamica" class="section-title">Dinámica de Juego</h2>
+            <p class="section-text">
+              El balonmano es un deporte de alta velocidad e impacto táctico. Dos equipos compiten con un objetivo absoluto: **marcar más goles que el rival**. El esférico se desplaza con velocidad milimétrica a través de pases limpios y progresiones explosivas utilizando exclusivamente el control de las manos.
+            </p>
+          </div>
+          <div class="dynamic-icon" aria-hidden="true">🎯</div>
+        </div>
+      </section>
+
+      <!-- 3. REGLAS FUNDAMENTALES (LA REGLA DE LOS 3) -->
+      <section class="reveal-section" aria-labelledby="title-reglas">
+        <h2 id="title-reglas" class="sr-only">Reglas Básicas</h2>
+        <div class="rules-grid">
+          
+          <article class="card-rule">
+            <div class="card-num">03</div>
+            <h3 class="card-title">Pasos Máximos</h3>
+            <p class="card-desc">Puedes dar un límite estricto de hasta 3 pasos con el esférico bajo control antes de verte obligado a pasarlo o botarlo.</p>
+          </article>
+
+          <article class="card-rule">
+            <div class="card-num">03</div>
+            <h3 class="card-title">Segundos de Posesión</h3>
+            <p class="card-desc">Máximo 3 segundos estáticos reteniendo el esférico en tus manos sin realizar desplazamientos o botes libres.</p>
+          </article>
+
+          <article class="card-rule">
+            <div class="card-num">07</div>
+            <h3 class="card-title">Jugadores en Pista</h3>
+            <p class="card-desc">Alineación táctica reglamentaria fija: 6 jugadores de movimiento dinámico y un guardameta protegiendo el arco.</p>
+          </article>
+
+          <article class="card-rule">
+            <div class="card-num">06</div>
+            <h3 class="card-title">Metros Prohibidos</h3>
+            <p class="card-desc">Nadie, excepto el arquero oficial, puede tomar contacto físico con el suelo interior del área circular restrictiva.</p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 4. ANATOMÍA DE LA CANCHA -->
+      <section class="court-container reveal-section" aria-labelledby="title-cancha">
+        <h2 id="title-cancha" class="section-title">Anatomía de la Cancha</h2>
+        <div class="court-svg-wrapper">
+          
+          <svg class="court-svg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" aria-label="Diagrama esquemático del terreno de juego con cotas de distancia">
+            <rect width="400" height="200" fill="#112240" stroke="#233554" stroke-width="2"/>
+            <line x1="200" y1="0" x2="200" y2="200" stroke="#8892B0" stroke-width="2"/>
+            <path d="M 0,30 A 70,70 0 0,1 0,170" fill="none" stroke="#64FFDA" stroke-width="2.5"/>
+            <path d="M 0,10 A 90,90 0 0,1 0,190" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <line x1="70" y1="92" x2="70" y2="108" stroke="#FF6B6B" stroke-width="2.5"/>
+            <rect x="-6" y="80" width="6" height="40" fill="#ffffff" stroke="#233554"/>
+
+            <!-- TEXTOS INTEGRADOS POR CONTIGÜIDAD ESPACIAL -->
+            <text x="50" y="55" fill="#64FFDA" font-family="'Montserrat'" font-size="9" font-weight="700" text-anchor="middle">ÁREA DE 6m</text>
+            <text x="105" y="30" fill="#ffffff" font-family="'Montserrat'" font-size="9" font-weight="700" text-anchor="middle">GOLPE FRANCO 9m</text>
+            <text x="75" y="123" fill="#FF6B6B" font-family="'Montserrat'" font-size="9" font-weight="700" text-anchor="middle">PENALTI 7m</text>
+            <text x="200" y="215" fill="#8892B0" font-family="'Inter'" font-size="10" font-weight="500" text-anchor="middle">DIMENSIONES REGULATORIAS OFICIALES: 40 METROS X 20 METROS</text>
+          </svg>
+
+        </div>
+      </section>
+
+      <!-- 5. EL RETO TÁCTICO (QUIZ DINÁMICO) -->
+      <section class="quiz-card reveal-section" aria-labelledby="title-quiz">
+        <h2 id="title-quiz" class="section-title">El Reto Táctico</h2>
+        <div id="quiz-container">
+          <p id="question-text" class="quiz-question">Cargando desafío táctico...</p>
+          <div id="options-box" class="quiz-options"></div>
+          <div id="feedback-box" class="quiz-feedback d-none" aria-live="assertive"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 6. FOOTER (CON TU NOMBRE INTEGRADO) -->
+    <footer class="app-footer" style="text-align: center; padding: 2rem; border-top: 1px solid #233554; margin-top: 3rem; color: #8892B0; font-size: 0.9rem;">
+      <p>Diseño Instruccional y Desarrollo: <strong>Nayely Jimenez</strong></p>
+      <p>Herramienta interactiva desarrollada bajo lineamientos DUA y estándares de accesibilidad WCAG.</p>
+    </footer>
+
+  </div>
+
+  <!-- BANNER PWA (TOAST NOTIFICACIÓN) -->
+  <div id="pwa-toast" class="pwa-toast" role="alert">
+    <span class="pwa-text">Entrena sin conexión. Instala Balonmano Pro.</span>
+    <button class="btn-install" onclick="executePWAInstallation()">Instalar</button>
+  </div>
+
+  <script>
+    // --- MOTOR DEL RETO TÁCTICO ---
+    const challengeData = [
+      {
+        question: "Un jugador atacante avanza con control de balón, realiza 3 pasos fluidos y decide retener la pelota estático por 4 segundos consecutivos sin botar. ¿Qué infracción reglamentaria se ha cometido?",
+        options: [
+          "Ninguna, la progresión es perfectamente reglamentaria en fase de ataque.",
+          "Falta técnica por retención excesiva. El límite máximo permitido es de 3 segundos.",
+          "Infracción grave de invasión de zona espacial del central."
+        ],
+        correctIndex: 1,
+        DUAfeedback: "Ajuste táctico requerido. Recuerda que el principio de retención estipula un límite máximo de 3 segundos bajo control manual sin botar."
+      }
+    ];
+
+    let currentChallengeIndex = 0;
+
+    function initQuizMayer() {
+      const current = challengeData[currentChallengeIndex];
+      document.getElementById('question-text').innerText = current.question;
+      
+      const optionsBox = document.getElementById('options-box');
+      optionsBox.innerHTML = '';
+      
+      const feedbackBox = document.getElementById('feedback-box');
+      feedbackBox.className = 'quiz-feedback d-none';
+
+      current.options.forEach((optionText, idx) => {
+        const button = document.createElement('button');
+        button.className = 'btn-option';
+        button.innerText = optionText;
+        button.setAttribute('role', 'button');
+        button.onclick = () => validateTacticalChoice(idx, button);
+        optionsBox.appendChild(button);
+      });
+    }
+
+    function validateTacticalChoice(selectedIdx, clickedBtn) {
+      const current = challengeData[currentChallengeIndex];
+      const allButtons = document.querySelectorAll('.btn-option');
+      const feedbackBox = document.getElementById('feedback-box');
+      
+      allButtons.forEach(btn => btn.disabled = true);
+
+      if (selectedIdx === current.correctIndex) {
+        clickedBtn.classList.add('correct');
+        feedbackBox.innerText = "Desafío superado. Análisis táctico impecable.";
+        feedbackBox.className = "quiz-feedback feedback-success";
+      } else {
+        clickedBtn.classList.add('wrong');
+        allButtons[current.correctIndex].classList.add('correct');
+        feedbackBox.innerText = current.DUAfeedback;
+        feedbackBox.className = "quiz-feedback feedback-error";
+      }
+    }
+
+    // --- MANEJADOR DE APARICIÓN SUAVE (INTERSECTION OBSERVER) ---
+    const revealSettings = { threshold: 0.1, rootMargin: "0px 0px -40px 0px" };
+    const sectionObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, revealSettings);
+
+    // --- INSTALACIÓN PWA ---
+    let captureInstallPrompt = null;
+    const toastElement = document.getElementById('pwa-toast');
+
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault();
+      captureInstallPrompt = event;
+      toastElement.classList.add('visible');
+    });
+
+    function executePWAInstallation() {
+      if (!captureInstallPrompt) return;
+      toastElement.classList.remove('visible');
+      captureInstallPrompt.prompt();
+      captureInstallPrompt.userChoice.then((choice) => {
+        captureInstallPrompt = null;
+      });
+    }
+
+    window.addEventListener('appinstalled', () => {
+      toastElement.classList.remove('visible');
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initQuizMayer();
+      document.querySelectorAll('.reveal-section').forEach(sec => {
+        sectionObserver.observe(sec);
+      });
+    });
+
+    // --- REGISTRO DEL SERVICE WORKER INLINE ---
+    if ('serviceWorker' in navigator) {
+      const swInlineContent = `
+        const STORAGE_ID = 'handball-pro-v1';
+        const CRITICAL_ASSETS = ['./', window.location.href];
+        
+        self.addEventListener('install', (e) => {
+          e.waitUntil(caches.open(STORAGE_ID).then((cache) => cache.addAll(CRITICAL_ASSETS)));
+        });
+
+        self.addEventListener('fetch', (e) => {
+          e.respondWith(caches.match(e.request).then((cachedRes) => cachedRes || fetch(e.request)));
+        });
+      `;
+      
+      const swBlob = new Blob([swInlineContent], { type: 'application/javascript' });
+      const compiledUrl = URL.createObjectURL(swBlob);
+      
+      navigator.serviceWorker.register(compiledUrl).catch((err) => {
+        console.error("SW Optimization Bypass", err);
+      });
+    }
+  </script>
+</body>
+</html>
